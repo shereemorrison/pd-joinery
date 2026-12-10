@@ -36,6 +36,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav) + env(safe-area-inset-top) + 0.4rem);
   max-width: 100%;
+  overflow-anchor: none;
 }
 
 body {
@@ -1185,7 +1186,14 @@ address small {
 @media (max-width: 860px) {
   html {
     scroll-behavior: auto;
-    scroll-padding-top: calc(8.5rem + env(safe-area-inset-top));
+    scroll-padding-top: 0;
+  }
+
+  #work,
+  #stairs,
+  #estimate,
+  #about {
+    scroll-margin-top: calc(9rem + env(safe-area-inset-top));
   }
 
   main {
@@ -1287,7 +1295,6 @@ address small {
   }
 
   .hero-art {
-    order: -1;
     align-items: center;
     width: 100%;
   }

@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,500&family=Outfit:wght@340;460;520;560&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=7" />
+    <link rel="stylesheet" href="css/styles.css?v=9" />
     <script>
       document.documentElement.classList.add("js");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -43,6 +43,17 @@
       ) {
         document.documentElement.classList.add("has-gsap");
       }
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      var goTop = function () {
+        if (location.hash) return;
+        window.scrollTo(0, 0);
+      };
+      goTop();
+      window.addEventListener("pageshow", goTop);
+      window.addEventListener("load", function () {
+        goTop();
+        requestAnimationFrame(goTop);
+      });
       window.toggleTheme = function () {
         var now = Date.now();
         if (now < (window.__themeLock || 0)) return;
@@ -549,7 +560,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="js/main.js?v=7"></script>
+    <script src="js/main.js?v=9"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
