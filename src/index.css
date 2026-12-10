@@ -34,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav) + 0.4rem);
 }
 
 body {
@@ -338,11 +339,10 @@ a:hover {
 }
 
 .hero-stair {
-  width: auto;
-  max-width: 100%;
+  display: block;
+  width: min(100%, 420px);
   height: auto;
-  max-height: min(58vh, 540px);
-  overflow: visible;
+  aspect-ratio: 560 / 660;
 }
 
 .draw-stroke {
@@ -536,6 +536,36 @@ h2 {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 640 / 500;
+}
+
+.stair-inline {
+  display: none;
+  margin: 0 0 1.1rem;
+}
+
+.stair-inline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 30%),
+    var(--paper);
+  border: 1px solid #d7c6ae;
+  border-radius: 0.4rem;
+}
+
+.stair-inline.straight svg {
+  aspect-ratio: 540 / 210;
+}
+
+.stair-inline.quarter svg {
+  aspect-ratio: 270 / 350;
+  width: min(100%, 15rem);
+}
+
+.stair-inline.curved svg {
+  aspect-ratio: 400 / 250;
 }
 
 .plan text {
@@ -1065,8 +1095,14 @@ address small {
 }
 
 @media (max-width: 860px) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .nav-toggle {
     display: inline-flex;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.95rem;
   }
 
   .nav-links {
@@ -1096,38 +1132,60 @@ address small {
   }
 
   .hero {
-    min-height: 100svh;
+    min-height: 0;
+    overflow: visible;
   }
 
   .hero-grid {
     min-height: 0;
     padding-bottom: 0.6rem;
-    align-items: center;
+    align-items: stretch;
   }
 
   .hero-art {
     order: -1;
-    align-items: flex-start;
+    align-items: center;
+    width: 100%;
   }
 
   .hero-stair {
-    max-height: 168px;
+    width: min(210px, 62vw);
+    margin-inline: auto;
   }
 
   .lede {
     font-size: 1.02rem;
   }
 
+  .hero-actions .btn,
+  .form-actions .btn {
+    flex: 1 1 12rem;
+  }
+
+  section {
+    padding: 3.2rem 0;
+  }
+
   .stairs-visual {
-    position: sticky;
-    top: var(--nav);
-    z-index: 3;
-    background: var(--plaster-deep);
-    padding-bottom: 0.6rem;
+    display: none;
+  }
+
+  .stair-inline {
+    display: block;
   }
 
   .stair-story article {
-    min-height: 58vh;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 0 0 1.6rem 0.85rem;
+  }
+
+  .stair-story h3 {
+    font-size: clamp(1.7rem, 8vw, 2.4rem);
+  }
+
+  .stair-story p {
+    font-size: 1.02rem;
   }
 
   .sheet {
@@ -1135,7 +1193,22 @@ address small {
   }
 
   .hero h1 {
-    font-size: clamp(3.4rem, 16vw, 5rem);
+    font-size: clamp(2.7rem, 12vw, 4.2rem);
+  }
+
+  .price {
+    font-size: clamp(2.6rem, 14vw, 4rem);
+  }
+}
+
+@media (max-height: 500px) and (max-width: 960px) {
+  .hero {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .hero-stair {
+    width: min(150px, 34vw);
   }
 }
 

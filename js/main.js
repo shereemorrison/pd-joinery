@@ -597,6 +597,10 @@ function setDrawing(name) {
   });
 }
 
+function isPhone() {
+  return window.matchMedia("(max-width: 860px)").matches;
+}
+
 function showStatic() {
   document.querySelectorAll(".card, .reveal").forEach((el) => {
     el.style.opacity = "1";
@@ -604,39 +608,106 @@ function showStatic() {
   });
   const bar = document.querySelector("#progress");
   if (bar) bar.style.transform = "scaleX(0)";
+  revealStrokes();
+}
+
+function revealStrokes() {
   document.querySelectorAll(".draw-stroke").forEach((el) => {
+    el.style.strokeDasharray = "none";
     el.style.strokeDashoffset = "0";
+  });
+}
+
+function strokeLength(el) {
+  if (typeof el.getTotalLength !== "function") return 0;
+  try {
+    const length = el.getTotalLength();
+    return Number.isFinite(length) && length > 1 ? length : 0;
+  } catch (error) {
+    return 0;
+  }
+}
+
+function animateStrokes() {
+  const strokes = [...document.querySelectorAll(".draw-stroke")];
+  if (!strokes.length || reduce || !window.gsap) {
+    revealStrokes();
+    return true;
+  }
+  const lengths = strokes.map(strokeLength);
+  if (lengths.some((length) => length === 0)) {
+    revealStrokes();
+    return false;
+  }
+  strokes.forEach((el, index) => {
+    gsap.set(el, { strokeDasharray: lengths[index], strokeDashoffset: lengths[index] });
+  });
+  gsap.to(strokes, {
+    strokeDashoffset: 0,
+    duration: 1.5,
+    stagger: 0.03,
+    ease: "power2.inOut",
+    delay: 0.12,
+  });
+  return true;
+}
+
+function showReveal(el) {
+  if (window.gsap && !reduce) {
+    gsap.to(el, { opacity: 1, y: 0, duration: 0.6, overwrite: true });
+    return;
+  }
+  el.style.opacity = "1";
+  el.style.transform = "none";
+}
+
+function watchReveals() {
+  const nodes = [...document.querySelectorAll(".card, .reveal")];
+  if (!nodes.length) return;
+  if (!("IntersectionObserver" in window)) {
+    nodes.forEach(showReveal);
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        showReveal(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px 48px 0px", threshold: 0.01 }
+  );
+  nodes.forEach((el) => observer.observe(el));
+}
+
+function rescueHidden() {
+  document.querySelectorAll(".card, .reveal").forEach((el) => {
+    const opacity = parseFloat(getComputedStyle(el).opacity);
+    if (opacity < 0.05) showReveal(el);
+  });
+  document.querySelectorAll(".draw-stroke").forEach((el) => {
+    const style = getComputedStyle(el);
+    const offset = parseFloat(style.strokeDashoffset);
+    const first = parseFloat(style.strokeDasharray);
+    if (Number.isFinite(first) && first > 1 && Number.isFinite(offset) && offset > first * 0.92) {
+      el.style.strokeDasharray = "none";
+      el.style.strokeDashoffset = "0";
+    }
   });
 }
 
 function setupMotion() {
   if (reduce || !window.gsap || !window.ScrollTrigger) {
     showStatic();
-    document.querySelectorAll(".draw-stroke").forEach((el) => {
-      if (typeof el.getTotalLength === "function") {
-        const length = el.getTotalLength();
-        el.style.strokeDasharray = String(length);
-      }
-      el.style.strokeDashoffset = "0";
-    });
     return;
   }
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   document.documentElement.classList.add("has-gsap");
 
-  document.querySelectorAll(".draw-stroke").forEach((el) => {
-    if (typeof el.getTotalLength !== "function") return;
-    const length = el.getTotalLength();
-    gsap.set(el, { strokeDasharray: length, strokeDashoffset: length });
-  });
-  gsap.to(".draw-stroke", {
-    strokeDashoffset: 0,
-    duration: 1.5,
-    stagger: 0.03,
-    ease: "power2.inOut",
-    delay: 0.15,
-  });
+  let strokesDrawn = animateStrokes();
 
   gsap.from(".hero-copy .rise", {
     y: 16,
@@ -682,16 +753,18 @@ function setupMotion() {
       }),
   });
 
-  document.querySelectorAll(".stair-story article").forEach((article) => {
-    ScrollTrigger.create({
-      trigger: article,
-      start: "top 58%",
-      end: "bottom 42%",
-      onToggle: (self) => {
-        if (self.isActive) setDrawing(article.dataset.drawing);
-      },
+  if (!isPhone()) {
+    document.querySelectorAll(".stair-story article").forEach((article) => {
+      ScrollTrigger.create({
+        trigger: article,
+        start: "top 58%",
+        end: "bottom 42%",
+        onToggle: (self) => {
+          if (self.isActive) setDrawing(article.dataset.drawing);
+        },
+      });
     });
-  });
+  }
 
   gsap.to(".process-line span", {
     scaleY: 1,
@@ -715,9 +788,13 @@ function setupMotion() {
   ScrollTrigger.refresh();
   revealIfVisible();
   window.addEventListener("load", () => {
+    if (!strokesDrawn) strokesDrawn = animateStrokes();
     ScrollTrigger.refresh();
     revealIfVisible();
   });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => ScrollTrigger.refresh(), { passive: true });
+  }
 
   const years = document.querySelector("#years");
   if (years) {
@@ -783,7 +860,7 @@ function setupQuote() {
 }
 
 function setupDrawingsFallback() {
-  if (window.gsap && window.ScrollTrigger && !reduce) return;
+  if (window.gsap && window.ScrollTrigger && !reduce && !isPhone()) return;
   const articles = document.querySelectorAll(".stair-story article");
   if (!("IntersectionObserver" in window)) {
     setDrawing("straight");
@@ -808,5 +885,7 @@ try {
 } catch (error) {
   showStatic();
 }
+watchReveals();
 setupDrawingsFallback();
 setDrawing("straight");
+window.addEventListener("load", () => window.setTimeout(rescueHidden, 2800));
