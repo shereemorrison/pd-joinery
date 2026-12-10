@@ -128,7 +128,7 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  z-index: 300;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -194,6 +194,15 @@ a:hover {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+}
+
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
 }
 
 .theme-toggle svg {
@@ -201,7 +210,6 @@ a:hover {
   height: 0.95rem;
   fill: currentColor;
   stroke: none;
-  pointer-events: none;
 }
 
 .theme-toggle .theme-icon-sun,
@@ -264,6 +272,8 @@ html:not(.theme-bee) .theme-label-dark {
   border-radius: 999px;
   padding: 0.4rem 0.85rem;
   font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .wrap {
@@ -1169,14 +1179,16 @@ address small {
   margin: 0.2rem 0;
 }
 
-.js .card,
-.js .reveal {
+.js.has-gsap .card,
+.js.has-gsap .reveal {
   opacity: 0;
   transform: translateY(24px);
 }
 
 .js.reduce .card,
-.js.reduce .reveal {
+.js.reduce .reveal,
+.js.reduce.has-gsap .card,
+.js.reduce.has-gsap .reveal {
   opacity: 1;
   transform: none;
 }
@@ -1196,25 +1208,42 @@ address small {
   }
 
   .nav {
-    z-index: 100;
+    position: sticky;
+    top: 0;
+    z-index: 400;
     padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+    background: rgba(27, 22, 18, 0.96);
+  }
+
+  .nav,
+  .nav * {
+    touch-action: manipulation;
+  }
+
+  .nav.is-solid {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero {
+    padding-top: 0.4rem;
   }
 
   .nav-end {
-    position: relative;
-    z-index: 2;
+    position: static;
     flex-shrink: 0;
     gap: 0.45rem;
   }
 
   .theme-toggle,
   .nav-toggle {
+    position: relative;
+    z-index: 5;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .theme-toggle {
-    position: relative;
-    z-index: 3;
     justify-content: center;
     min-width: 2.75rem;
     min-height: 2.75rem;
@@ -1231,11 +1260,12 @@ address small {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+    pointer-events: none;
   }
 
   .nav-toggle {
     position: relative;
-    z-index: 2;
+    z-index: 5;
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -1245,23 +1275,22 @@ address small {
 
   .nav-links {
     display: none;
-    pointer-events: none;
-    position: fixed;
-    top: calc(var(--nav) + env(safe-area-inset-top));
+  }
+
+  .nav.is-open .nav-links {
+    display: flex;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
-    z-index: 100;
-    pointer-events: auto;
+    z-index: 400;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.9rem;
     padding: 1rem 1.1rem 1.2rem;
     background: var(--plaster);
     color: var(--ink);
-  }
-
-  .nav.is-open .nav-links {
-    display: flex;
+    pointer-events: auto;
   }
 
   .hero-grid,
@@ -1305,7 +1334,9 @@ address small {
   }
 
   .js .card,
-  .js .reveal {
+  .js .reveal,
+  .js.has-gsap .card,
+  .js.has-gsap .reveal {
     opacity: 1;
     transform: none;
   }
@@ -1422,8 +1453,8 @@ html.theme-bee .hive-sides {
 html.theme-bee .hive-mark {
   position: absolute;
   z-index: 1;
-  width: min(250px, 20vw);
-  height: min(540px, 62vh);
+  width: clamp(120px, 14vw, 220px);
+  height: min(460px, 48vh);
   overflow: hidden;
   pointer-events: none;
   -webkit-mask-image:
@@ -1459,11 +1490,16 @@ html.theme-bee .hive-mark::after {
   );
 }
 
-html.theme-bee .hive-mark:nth-child(1) { top: calc(var(--nav) + env(safe-area-inset-top)); left: 0; }
-html.theme-bee .hive-mark:nth-child(2) { top: 22%; right: 0; }
-html.theme-bee .hive-mark:nth-child(3) { top: 42%; left: 0; }
-html.theme-bee .hive-mark:nth-child(4) { top: 62%; right: 0; }
-html.theme-bee .hive-mark:nth-child(5) { top: 82%; left: 0; }
+html.theme-bee .hive-mark-top {
+  top: calc(var(--nav) + env(safe-area-inset-top));
+  left: 0;
+}
+
+html.theme-bee .hive-mark-low {
+  top: 72%;
+  right: 0;
+  left: auto;
+}
 
 html.theme-bee .hive-mark-right {
   -webkit-mask-image:

@@ -724,8 +724,32 @@ function rescueHidden() {
   });
 }
 
+let phoneScrollBound = false;
+let motionMode = "";
+let strokesDrawn = false;
+let yearsBound = false;
+
+function clearMotionInline() {
+  if (window.ScrollTrigger) {
+    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+  }
+  if (window.gsap) {
+    gsap.killTweensOf(".card, .reveal, .draw-stroke, .process-line span, .hero-copy .rise");
+    gsap.set(".card, .reveal, .draw-stroke, .process-line span", { clearProps: "all" });
+  }
+  document.querySelectorAll(".card, .reveal, .draw-stroke, .process-line span").forEach((el) => {
+    el.style.opacity = "";
+    el.style.transform = "";
+    el.style.strokeDasharray = "";
+    el.style.strokeDashoffset = "";
+    el.style.animation = "";
+  });
+}
+
 function setupPhoneMotion() {
   drawPhoneStair();
+  if (phoneScrollBound) return;
+  phoneScrollBound = true;
   const progress = document.querySelector("#progress");
   if (!progress) return;
   const onScroll = () => {
@@ -736,12 +760,19 @@ function setupPhoneMotion() {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-function setupMotion() {
-  if (isPhone()) {
-    setupPhoneMotion();
-    return;
-  }
+function revealIfVisible() {
+  if (!window.gsap) return;
+  document.querySelectorAll(".card, .reveal").forEach((el) => {
+    const box = el.getBoundingClientRect();
+    if (box.top < window.innerHeight * 0.92 && box.bottom > 0 && parseFloat(getComputedStyle(el).opacity) < 0.05) {
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.6, overwrite: true });
+    }
+  });
+}
+
+function setupDesktopMotion() {
   if (reduce || !window.gsap || !window.ScrollTrigger) {
+    document.documentElement.classList.remove("has-gsap");
     showStatic();
     return;
   }
@@ -750,7 +781,7 @@ function setupMotion() {
   ScrollTrigger.config({ ignoreMobileResize: true });
   document.documentElement.classList.add("has-gsap");
 
-  let strokesDrawn = animateStrokes();
+  strokesDrawn = animateStrokes();
 
   gsap.from(".hero-copy .rise", {
     y: 16,
@@ -760,118 +791,151 @@ function setupMotion() {
   });
 
   const progress = document.querySelector("#progress");
-  ScrollTrigger.create({
-    start: 0,
-    end: "max",
-    onUpdate: (self) => {
-      progress.style.transform = `scaleX(${self.progress})`;
+  if (progress) {
+    ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => {
+        progress.style.transform = `scaleX(${self.progress})`;
+      },
+    });
+  }
+
+  gsap.set(".card, .reveal", { opacity: 0, y: 26 });
+  ScrollTrigger.batch(".card", {
+    start: "top 86%",
+    once: true,
+    onEnter: (batch) =>
+      gsap.to(batch, {
+        opacity: 1,
+        y: 0,
+        stagger: 0.12,
+        duration: 0.7,
+        ease: "power3.out",
+        overwrite: true,
+      }),
+  });
+  ScrollTrigger.batch(".reveal", {
+    start: "top 88%",
+    once: true,
+    onEnter: (batch) =>
+      gsap.to(batch, {
+        opacity: 1,
+        y: 0,
+        stagger: 0.1,
+        duration: 0.65,
+        ease: "power3.out",
+        overwrite: true,
+      }),
+  });
+
+  document.querySelectorAll(".stair-story article").forEach((article) => {
+    ScrollTrigger.create({
+      trigger: article,
+      start: "top 58%",
+      end: "bottom 42%",
+      onToggle: (self) => {
+        if (self.isActive) setDrawing(article.dataset.drawing);
+      },
+    });
+  });
+
+  gsap.to(".process-line span", {
+    scaleY: 1,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".process ol",
+      start: "top 70%",
+      end: "bottom 65%",
+      scrub: 0.6,
     },
   });
 
-  const phone = isPhone();
-
-  if (!phone) {
-    gsap.set(".card, .reveal", { opacity: 0, y: 26 });
-    ScrollTrigger.batch(".card", {
-      start: "top 86%",
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          stagger: 0.12,
-          duration: 0.7,
-          ease: "power3.out",
-          overwrite: true,
-        }),
-    });
-    ScrollTrigger.batch(".reveal", {
-      start: "top 88%",
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          opacity: 1,
-          y: 0,
-          stagger: 0.1,
-          duration: 0.65,
-          ease: "power3.out",
-          overwrite: true,
-        }),
-    });
-
-    document.querySelectorAll(".stair-story article").forEach((article) => {
-      ScrollTrigger.create({
-        trigger: article,
-        start: "top 58%",
-        end: "bottom 42%",
-        onToggle: (self) => {
-          if (self.isActive) setDrawing(article.dataset.drawing);
+  if (!yearsBound) {
+    yearsBound = true;
+    const years = document.querySelector("#years");
+    if (years) {
+      const counter = { value: 0 };
+      gsap.to(counter, {
+        value: 20,
+        duration: 1.3,
+        ease: "power1.out",
+        scrollTrigger: { trigger: "#about", start: "top 72%", once: true },
+        onUpdate: () => {
+          years.textContent = String(Math.round(counter.value));
         },
       });
-    });
-
-    gsap.to(".process-line span", {
-      scaleY: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".process ol",
-        start: "top 70%",
-        end: "bottom 65%",
-        scrub: 0.6,
-      },
-    });
+    }
   }
 
-  const revealIfVisible = () => {
-    document.querySelectorAll(".card, .reveal").forEach((el) => {
-      const box = el.getBoundingClientRect();
-      if (box.top < window.innerHeight * 0.92 && box.bottom > 0 && getComputedStyle(el).opacity === "0") {
-        gsap.to(el, { opacity: 1, y: 0, duration: 0.6, overwrite: true });
-      }
-    });
-  };
   ScrollTrigger.refresh();
   revealIfVisible();
-  window.addEventListener("load", () => {
-    if (!strokesDrawn) strokesDrawn = animateStrokes();
-    ScrollTrigger.refresh();
-    revealIfVisible();
-  });
-
-  const years = document.querySelector("#years");
-  if (years) {
-    const counter = { value: 0 };
-    gsap.to(counter, {
-      value: 20,
-      duration: 1.3,
-      ease: "power1.out",
-      scrollTrigger: { trigger: "#about", start: "top 72%", once: true },
-      onUpdate: () => {
-        years.textContent = String(Math.round(counter.value));
-      },
-    });
-  }
 }
 
+function applyMotion() {
+  const next = isPhone() ? "phone" : "desk";
+  if (motionMode === next) return;
+  if (motionMode) clearMotionInline();
+  motionMode = next;
+  if (next === "phone") {
+    document.documentElement.classList.remove("has-gsap");
+    setupPhoneMotion();
+    return;
+  }
+  setupDesktopMotion();
+}
+
+const phoneQuery = window.matchMedia("(max-width: 860px)");
+if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", applyMotion);
+else if (phoneQuery.addListener) phoneQuery.addListener(applyMotion);
+
+window.addEventListener("load", () => {
+  if (isPhone() || !window.ScrollTrigger) return;
+  if (!strokesDrawn) strokesDrawn = animateStrokes();
+  ScrollTrigger.refresh();
+  revealIfVisible();
+});
+
 function onTap(el, handler) {
-  let fromPointer = false;
-  el.addEventListener("pointerup", (event) => {
-    if (event.pointerType === "mouse") return;
-    fromPointer = true;
-    handler(event);
-  });
+  if (!el) return;
+  let lockedUntil = 0;
+  let startX = 0;
+  let startY = 0;
+  const run = () => {
+    const now = Date.now();
+    if (now < lockedUntil) return;
+    lockedUntil = now + 500;
+    handler();
+  };
+  el.addEventListener(
+    "touchstart",
+    (event) => {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      startX = touch.clientX;
+      startY = touch.clientY;
+    },
+    { passive: true, capture: true }
+  );
+  el.addEventListener(
+    "touchend",
+    (event) => {
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (!touch) return;
+      if (Math.abs(touch.clientX - startX) > 12 || Math.abs(touch.clientY - startY) > 12) return;
+      event.preventDefault();
+      run();
+    },
+    { passive: false, capture: true }
+  );
   el.addEventListener("click", (event) => {
-    if (fromPointer) {
-      fromPointer = false;
-      return;
-    }
-    handler(event);
+    event.preventDefault();
+    run();
   });
 }
 
 function setupTheme() {
   const root = document.documentElement;
-  const button = document.querySelector(".theme-toggle");
   const meta = document.querySelector('meta[name="theme-color"]');
   const apply = (on) => {
     root.classList.toggle("theme-bee", on);
@@ -881,9 +945,6 @@ function setupTheme() {
     } catch (error) {}
   };
   apply(root.classList.contains("theme-bee"));
-  onTap(button, () => {
-    apply(!root.classList.contains("theme-bee"));
-  });
 }
 
 function setupNav() {
@@ -960,7 +1021,7 @@ setupTheme();
 setupNav();
 setupQuote();
 try {
-  setupMotion();
+  applyMotion();
 } catch (error) {
   showStatic();
 }

@@ -1,9 +1,9 @@
-const CACHE = "pd-joinery-v2";
+const CACHE = "pd-joinery-v6";
 const ASSETS = [
   "./",
   "./index.html",
-  "./css/styles.css",
-  "./js/main.js",
+  "./css/styles.css?v=6",
+  "./js/main.js?v=6",
   "./manifest.webmanifest",
   "./images/honeycomb-bee.jpg",
   "./icons/icon-192.png",
