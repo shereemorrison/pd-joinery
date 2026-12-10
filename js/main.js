@@ -404,7 +404,7 @@ function compute(job, qty, timber, scope) {
 }
 
 function fillJobs() {
-  els.job.replaceChildren();
+  if (els.job.options.length) return;
   for (const job of JOBS) {
     const option = document.createElement("option");
     option.value = job.id;

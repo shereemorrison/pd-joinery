@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;1,9..144,500&family=Outfit:wght@340;460;520;560&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=10" />
+    <link rel="stylesheet" href="css/styles.css?v=12" />
     <script>
       document.documentElement.classList.add("js");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -44,8 +44,12 @@
         document.documentElement.classList.add("has-gsap");
       }
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      var holdTopUntil = Date.now() + 1200;
       var goTop = function () {
-        if (location.hash) return;
+        if (Date.now() > holdTopUntil) return;
+        var active = document.activeElement;
+        if (active && active.closest && active.closest("#estimate")) active.blur();
         window.scrollTo(0, 0);
       };
       goTop();
@@ -53,6 +57,20 @@
       window.addEventListener("load", function () {
         goTop();
         requestAnimationFrame(goTop);
+      });
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (Date.now() <= holdTopUntil && window.scrollY > 0) window.scrollTo(0, 0);
+        },
+        { passive: true }
+      );
+      window.addEventListener("focusin", function (event) {
+        if (Date.now() > holdTopUntil) return;
+        if (event.target.closest && event.target.closest("#estimate")) {
+          event.target.blur();
+          window.scrollTo(0, 0);
+        }
       });
       window.toggleTheme = function () {
         var now = Date.now();
@@ -428,7 +446,26 @@
             <form id="quote-form">
               <div class="field">
                 <label for="job">Work</label>
-                <select id="job" name="job"></select>
+                <select id="job" name="job">
+                  <option value="straight">Stairs — Straight staircase</option>
+                  <option value="quarter">Stairs — Quarter-turn with winders</option>
+                  <option value="half">Stairs — Half-turn with a landing</option>
+                  <option value="curved">Stairs — Curved or helical staircase</option>
+                  <option value="balustrade">Stairs — Handrail and balustrade</option>
+                  <option value="casement">Windows — Casement window</option>
+                  <option value="sash">Windows — Box sash window</option>
+                  <option value="bay">Windows — Three-light bay window</option>
+                  <option value="simple-surround">Fire surrounds — Simple painted surround</option>
+                  <option value="corbel-mantel">Fire surrounds — Mantel with corbels</option>
+                  <option value="overmantel">Fire surrounds — Panelled overmantel</option>
+                  <option value="engineered">Flooring — Engineered plank flooring</option>
+                  <option value="solid">Flooring — Solid timber, secret nailed</option>
+                  <option value="herringbone">Flooring — Herringbone or parquet</option>
+                  <option value="sand">Flooring — Sand and finish a timber floor</option>
+                  <option value="hang-door">Doors and trim — Hang a door and fit the furniture</option>
+                  <option value="boarded-door">Doors and trim — Bespoke boarded door</option>
+                  <option value="skirting">Doors and trim — Skirting</option>
+                </select>
                 <p class="blurb" id="job-blurb"></p>
               </div>
               <div class="field">
@@ -560,7 +597,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script src="js/main.js?v=10"></script>
+    <script src="js/main.js?v=12"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
