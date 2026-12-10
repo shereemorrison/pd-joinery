@@ -8,7 +8,7 @@
       name="description"
       content="Paul Davies is a joiner with 20 years' experience. Stairs, windows, fire surrounds, floors, doors and skirting, made to measure and fitted."
     />
-    <meta name="theme-color" content="#1b1612" />
+    <meta name="theme-color" content="#1a141a" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%231b1612' width='32' height='32'/%3E%3Cpath d='M7 25h6v-5h5v-5h5V8' fill='none' stroke='%23c4a36a' stroke-width='2'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,10 +23,14 @@
         document.documentElement.classList.add("reduce");
       }
       try {
-        if (localStorage.getItem("pd-theme") === "bee") {
+        if (localStorage.getItem("pd-theme") === "oak") {
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#1b1612");
+        } else {
           document.documentElement.classList.add("theme-bee");
         }
-      } catch (error) {}
+      } catch (error) {
+        document.documentElement.classList.add("theme-bee");
+      }
     </script>
     <script type="application/ld+json">
       {
@@ -44,6 +48,15 @@
     <a class="skip" href="#work">Skip to the work</a>
     <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 
+    <div class="hive-sides" aria-hidden="true">
+      <div class="hive-mark hive-mark-top">
+        <img src="images/honeycomb-bee.jpg" alt="">
+      </div>
+      <div class="hive-mark hive-mark-low">
+        <img src="images/honeycomb-bee.jpg" alt="">
+      </div>
+    </div>
+
     <header class="nav">
       <a class="logo" href="#top">Paul Davies<small>Joiner</small></a>
       <div class="nav-end">
@@ -54,11 +67,16 @@
           <a href="#about">About</a>
           <a class="nav-phone" href="tel:+447931854207">07931 854 207</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
+        <button class="theme-toggle" type="button">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.2v2.4M12 19.4v2.4M4.1 4.1l1.7 1.7M18.2 18.2l1.7 1.7M2.2 12h2.4M19.4 12h2.4M4.1 19.9l1.7-1.7M18.2 5.8l1.7-1.7" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15.5 3.5a7.8 7.8 0 1 0 5 12.2 6.2 6.2 0 0 1-5-12.2z" />
           </svg>
-          Dark mode
+          <span class="theme-label theme-label-light">Light mode</span>
+          <span class="theme-label theme-label-dark">Dark mode</span>
         </button>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       </div>
@@ -66,60 +84,6 @@
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="bee-perch" aria-hidden="true">
-          <svg viewBox="0 0 520 680" role="presentation">
-            <defs>
-              <clipPath id="bee-body">
-                <path d="M96 330 C88 248 156 206 236 206 C292 206 330 242 338 292 C348 356 300 412 226 426 C148 440 104 396 96 330 Z" />
-              </clipPath>
-            </defs>
-            <g fill="#e59b12" stroke="#1a141a" stroke-width="1.4" stroke-linejoin="round">
-              <polygon points="78,86 124,112 124,166 78,192 32,166 32,112" fill="#f4b315" />
-              <polygon points="148,86 194,112 194,166 148,192 102,166 102,112" fill="#d5af85" />
-              <polygon points="218,86 264,112 264,166 218,192 172,166 172,112" />
-              <polygon points="113,146 159,172 159,226 113,252 67,226 67,172" fill="#8e5915" />
-              <polygon points="183,146 229,172 229,226 183,252 137,226 137,172" fill="#f4b315" />
-              <polygon points="78,206 124,232 124,286 78,312 32,286 32,232" fill="#d5af85" />
-              <polygon points="148,206 194,232 194,286 148,312 102,286 102,232" />
-              <polygon points="218,206 264,232 264,286 218,312 172,286 172,232" fill="#8e5915" />
-              <polygon points="113,266 159,292 159,346 113,372 67,346 67,292" fill="#e59b12" />
-              <polygon points="183,266 229,292 229,346 183,372 137,346 137,292" fill="#f4b315" />
-              <polygon points="78,326 124,352 124,406 78,432 32,406 32,352" fill="#d5af85" />
-              <polygon points="148,326 194,352 194,406 148,432 102,406 102,352" />
-              <polygon points="218,326 264,352 264,406 218,432 172,406 172,352" fill="#e59b12" />
-              <polygon points="113,386 159,412 159,466 113,492 67,466 67,412" fill="#8e5915" />
-              <polygon points="183,386 229,412 229,466 183,492 137,466 137,412" fill="#f4b315" />
-              <polygon points="148,446 194,472 194,526 148,552 102,526 102,472" fill="#d5af85" />
-            </g>
-            <g>
-              <path d="M268 214 C340 70 470 48 508 128 C430 150 340 188 286 236 Z" fill="#f6e7c4" fill-opacity="0.38" stroke="#d5af85" stroke-width="1" />
-              <path d="M274 246 C348 150 468 148 502 214 C420 232 340 258 286 286 Z" fill="#fff6df" fill-opacity="0.22" stroke="#e59b12" stroke-width="0.9" />
-              <path d="M290 220 C360 120 450 96 500 132 M286 232 C360 170 450 168 496 210 M300 248 C370 210 440 208 488 228" fill="none" stroke="#8e5915" stroke-width="0.7" opacity="0.75" />
-              <path d="M96 330 C88 248 156 206 236 206 C292 206 330 242 338 292 C348 356 300 412 226 426 C148 440 104 396 96 330 Z" fill="#e59b12" />
-              <g clip-path="url(#bee-body)">
-                <path d="M132 208 C146 268 146 372 130 428" fill="none" stroke="#1a141a" stroke-width="11" />
-                <path d="M178 204 C192 270 190 376 174 430" fill="none" stroke="#1a141a" stroke-width="12" />
-                <path d="M226 206 C238 272 236 374 220 424" fill="none" stroke="#1a141a" stroke-width="11" />
-                <path d="M274 220 C284 274 282 368 270 410" fill="none" stroke="#1a141a" stroke-width="9" />
-              </g>
-              <path d="M96 330 C88 248 156 206 236 206 C292 206 330 242 338 292 C348 356 300 412 226 426 C148 440 104 396 96 330 Z" fill="none" stroke="#1a141a" stroke-width="1.4" />
-              <ellipse cx="352" cy="300" rx="42" ry="36" fill="#1a141a" />
-              <path d="M324 274 C338 262 366 260 386 276 M322 292 C340 280 372 280 390 298 M326 312 C342 302 368 304 384 318 M330 328 C344 320 366 322 380 332" fill="none" stroke="#d5af85" stroke-width="1.1" stroke-linecap="round" opacity="0.9" />
-              <ellipse cx="404" cy="284" rx="26" ry="23" fill="#1a141a" />
-              <ellipse cx="418" cy="280" rx="14" ry="13" fill="#2a2426" />
-              <path d="M410 270 C414 274 422 286 426 290" fill="none" stroke="#8e5915" stroke-width="0.6" opacity="0.8" />
-              <ellipse cx="422" cy="274" rx="4" ry="5" fill="#d5af85" opacity="0.45" />
-              <path d="M388 260 C394 226 418 204 448 186" fill="none" stroke="#1a141a" stroke-width="1.7" stroke-linecap="round" />
-              <path d="M400 258 C418 228 450 214 480 202" fill="none" stroke="#1a141a" stroke-width="1.7" stroke-linecap="round" />
-              <circle cx="448" cy="185" r="2.2" fill="#1a141a" />
-              <circle cx="480" cy="201" r="2.2" fill="#1a141a" />
-              <path d="M330 332 C308 372 292 392 260 386 M352 340 C342 384 326 408 290 404 M370 336 C368 380 358 410 328 418" fill="none" stroke="#1a141a" stroke-width="1.8" stroke-linecap="round" />
-              <path d="M312 338 C296 356 286 360 268 352 M336 346 C324 368 316 374 298 368 M358 344 C350 366 344 376 328 378" fill="none" stroke="#1a141a" stroke-width="1.4" stroke-linecap="round" />
-            </g>
-            <circle cx="300" cy="78" r="6" fill="#f4b315" />
-            <circle cx="332" cy="132" r="3.5" fill="#e59b12" />
-          </svg>
-        </div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="kicker rise">Joiner · 20 years' experience</p>
