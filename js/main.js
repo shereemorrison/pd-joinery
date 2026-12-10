@@ -896,44 +896,6 @@ window.addEventListener("load", () => {
   revealIfVisible();
 });
 
-function onTap(el, handler) {
-  if (!el) return;
-  let lockedUntil = 0;
-  let startX = 0;
-  let startY = 0;
-  const run = () => {
-    const now = Date.now();
-    if (now < lockedUntil) return;
-    lockedUntil = now + 500;
-    handler();
-  };
-  el.addEventListener(
-    "touchstart",
-    (event) => {
-      const touch = event.changedTouches && event.changedTouches[0];
-      if (!touch) return;
-      startX = touch.clientX;
-      startY = touch.clientY;
-    },
-    { passive: true, capture: true }
-  );
-  el.addEventListener(
-    "touchend",
-    (event) => {
-      const touch = event.changedTouches && event.changedTouches[0];
-      if (!touch) return;
-      if (Math.abs(touch.clientX - startX) > 12 || Math.abs(touch.clientY - startY) > 12) return;
-      event.preventDefault();
-      run();
-    },
-    { passive: false, capture: true }
-  );
-  el.addEventListener("click", (event) => {
-    event.preventDefault();
-    run();
-  });
-}
-
 function setupTheme() {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -949,25 +911,7 @@ function setupTheme() {
 
 function setupNav() {
   const nav = document.querySelector(".nav");
-  const toggle = document.querySelector(".nav-toggle");
-  const setOpen = (open) => {
-    nav.classList.toggle("is-open", open);
-    document.body.classList.toggle("nav-open", open);
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.textContent = open ? "Close" : "Menu";
-  };
-  onTap(toggle, () => {
-    setOpen(!nav.classList.contains("is-open"));
-  });
-  nav.querySelectorAll(".nav-links a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      document.body.classList.remove("nav-open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.textContent = "Menu";
-    });
-  });
-
+  if (!nav) return;
   const onScroll = () => {
     nav.classList.toggle("is-solid", window.scrollY > 24);
   };
