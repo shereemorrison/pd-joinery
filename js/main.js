@@ -630,6 +630,7 @@ function strokeLength(el) {
 
 function animateStrokes() {
   const strokes = [...document.querySelectorAll(".draw-stroke")];
+  if (isPhone()) return true;
   if (!strokes.length || reduce || !window.gsap) {
     revealStrokes();
     return true;
@@ -725,35 +726,37 @@ function setupMotion() {
     },
   });
 
-  gsap.set(".card, .reveal", { opacity: 0, y: 26 });
-  ScrollTrigger.batch(".card", {
-    start: "top 86%",
-    once: true,
-    onEnter: (batch) =>
-      gsap.to(batch, {
-        opacity: 1,
-        y: 0,
-        stagger: 0.12,
-        duration: 0.7,
-        ease: "power3.out",
-        overwrite: true,
-      }),
-  });
-  ScrollTrigger.batch(".reveal", {
-    start: "top 88%",
-    once: true,
-    onEnter: (batch) =>
-      gsap.to(batch, {
-        opacity: 1,
-        y: 0,
-        stagger: 0.1,
-        duration: 0.65,
-        ease: "power3.out",
-        overwrite: true,
-      }),
-  });
+  const phone = isPhone();
 
-  if (!isPhone()) {
+  if (!phone) {
+    gsap.set(".card, .reveal", { opacity: 0, y: 26 });
+    ScrollTrigger.batch(".card", {
+      start: "top 86%",
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          stagger: 0.12,
+          duration: 0.7,
+          ease: "power3.out",
+          overwrite: true,
+        }),
+    });
+    ScrollTrigger.batch(".reveal", {
+      start: "top 88%",
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          stagger: 0.1,
+          duration: 0.65,
+          ease: "power3.out",
+          overwrite: true,
+        }),
+    });
+
     document.querySelectorAll(".stair-story article").forEach((article) => {
       ScrollTrigger.create({
         trigger: article,
@@ -764,18 +767,18 @@ function setupMotion() {
         },
       });
     });
-  }
 
-  gsap.to(".process-line span", {
-    scaleY: 1,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".process ol",
-      start: "top 70%",
-      end: "bottom 65%",
-      scrub: 0.6,
-    },
-  });
+    gsap.to(".process-line span", {
+      scaleY: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".process ol",
+        start: "top 70%",
+        end: "bottom 65%",
+        scrub: 0.6,
+      },
+    });
+  }
 
   const revealIfVisible = () => {
     document.querySelectorAll(".card, .reveal").forEach((el) => {
@@ -792,9 +795,6 @@ function setupMotion() {
     ScrollTrigger.refresh();
     revealIfVisible();
   });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", () => ScrollTrigger.refresh(), { passive: true });
-  }
 
   const years = document.querySelector("#years");
   if (years) {
@@ -809,6 +809,24 @@ function setupMotion() {
       },
     });
   }
+}
+
+function setupTheme() {
+  const root = document.documentElement;
+  const button = document.querySelector(".theme-toggle");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const apply = (on) => {
+    root.classList.toggle("theme-bee", on);
+    button.setAttribute("aria-pressed", on ? "true" : "false");
+    if (meta) meta.setAttribute("content", on ? "#1a141a" : "#1b1612");
+    try {
+      localStorage.setItem("pd-theme", on ? "bee" : "oak");
+    } catch (error) {}
+  };
+  apply(root.classList.contains("theme-bee"));
+  button.addEventListener("click", () => {
+    apply(!root.classList.contains("theme-bee"));
+  });
 }
 
 function setupNav() {
@@ -878,6 +896,7 @@ function setupDrawingsFallback() {
   articles.forEach((article) => observer.observe(article));
 }
 
+setupTheme();
 setupNav();
 setupQuote();
 try {

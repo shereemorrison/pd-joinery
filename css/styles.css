@@ -162,10 +162,51 @@ a:hover {
   opacity: 0.72;
 }
 
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem 1.15rem;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
   gap: 1.4rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 520;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+.theme-toggle[aria-pressed="true"] {
+  background: var(--oak);
+  color: var(--soot);
+  border-color: var(--oak);
+}
+
+.bee-perch {
+  display: none;
 }
 
 .nav-links a {
@@ -196,6 +237,7 @@ a:hover {
 }
 
 .hero {
+  position: relative;
   background:
     repeating-linear-gradient(
       90deg,
@@ -361,6 +403,12 @@ a:hover {
 .js .draw-stroke {
   stroke-dasharray: 1400;
   stroke-dashoffset: 1400;
+}
+
+@keyframes stair-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .js.reduce .draw-stroke {
@@ -1150,7 +1198,22 @@ address small {
 
   .hero-stair {
     width: min(210px, 62vw);
+    height: min(248px, 73vw);
     margin-inline: auto;
+  }
+
+  .js .hero-stair .draw-stroke {
+    animation: stair-draw 1.7s ease forwards;
+  }
+
+  .js .card,
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .process-line span {
+    transform: scaleY(1);
   }
 
   .lede {
@@ -1212,6 +1275,160 @@ address small {
   }
 }
 
+html.theme-bee {
+  --ink: #f6e7c4;
+  --ink-soft: #d5af85;
+  --bark: #8e5915;
+  --walnut: #d5af85;
+  --oak: #f4b315;
+  --oak-deep: #e59b12;
+  --straw: #f4b315;
+  --plaster: #1a141a;
+  --plaster-deep: #231c22;
+  --paper: #423738;
+  --sage: #e59b12;
+  --moss: #2a2328;
+  --copper: #f4b315;
+  --soot: #1a141a;
+  --hero: #1a141a;
+  --cream: #f6e7c4;
+  --line: rgba(213, 175, 133, 0.28);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+html.theme-bee .nav,
+html.theme-bee .nav.is-solid {
+  background: rgba(26, 20, 26, 0.92);
+  color: #f4b315;
+}
+
+html.theme-bee .hero {
+  background:
+    radial-gradient(ellipse at 0% 62%, rgba(244, 179, 21, 0.16), transparent 40%),
+    radial-gradient(ellipse at 88% 0%, rgba(142, 89, 21, 0.4), transparent 46%),
+    var(--hero);
+}
+
+html.theme-bee .bee-perch {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 46%;
+  z-index: 1;
+  width: min(360px, 36vw);
+  transform: translate(-52%, -46%);
+  pointer-events: none;
+}
+
+html.theme-bee .hero-grid,
+html.theme-bee .marquee {
+  position: relative;
+  z-index: 2;
+}
+
+html.theme-bee .bee-perch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+html.theme-bee .btn-oak:hover,
+html.theme-bee .btn-ink,
+html.theme-bee .btn-ink:hover,
+html.theme-bee .pills input:checked + span {
+  background: #f4b315;
+  color: #1a141a;
+  border-color: #f4b315;
+}
+
+html.theme-bee .btn-oak:hover,
+html.theme-bee .btn-ink:hover {
+  background: #e59b12;
+}
+
+html.theme-bee .btn-line {
+  color: #d5af85;
+  border-color: rgba(213, 175, 133, 0.45);
+}
+
+html.theme-bee .btn-line:hover {
+  color: #f4b315;
+  border-color: #f4b315;
+}
+
+html.theme-bee .drawing,
+html.theme-bee .stair-inline svg,
+html.theme-bee select,
+html.theme-bee input[type="number"],
+html.theme-bee .pills span {
+  border-color: #8e5915;
+}
+
+html.theme-bee .caution {
+  background: #8e5915;
+  color: #f6e7c4;
+}
+
+html.theme-bee .process-line {
+  background: rgba(213, 175, 133, 0.28);
+}
+
+html.theme-bee .site-footer {
+  background: #100d10;
+}
+
+html.theme-bee ::selection {
+  background: #e59b12;
+  color: #1a141a;
+}
+
+html.theme-bee .icon [fill="#ead9b8"],
+html.theme-bee .stair-inline [fill="#ead9b8"],
+html.theme-bee .plan [fill="#ead9b8"],
+html.theme-bee .plane [fill="#ead9b8"] {
+  fill: #8e5915;
+}
+
+html.theme-bee .icon [stroke="#6a4632"],
+html.theme-bee .stair-inline [stroke="#3a2c24"],
+html.theme-bee .plan [stroke="#3a2c24"] {
+  stroke: #1a141a;
+}
+
+html.theme-bee .icon [stroke="#c4a36a"],
+html.theme-bee .plane [stroke="#c4a36a"] {
+  stroke: #f4b315;
+}
+
+html.theme-bee .icon [stroke="#8a6238"],
+html.theme-bee .stair-inline [stroke="#8a6238"],
+html.theme-bee .plan [stroke="#8a6238"],
+html.theme-bee .plane [stroke="#8a6238"] {
+  stroke: #e59b12;
+}
+
+html.theme-bee .stair-inline [stroke="#6a4632"],
+html.theme-bee .plan [stroke="#6a4632"],
+html.theme-bee .plane [stroke="#f6f0e4"] {
+  stroke: #d5af85;
+}
+
+html.theme-bee .stair-inline [fill="#3a2c24"],
+html.theme-bee .plan [fill="#3a2c24"] {
+  fill: #f4b315;
+}
+
+@media (max-width: 860px) {
+  html.theme-bee .bee-perch {
+    top: 18%;
+    width: 150px;
+    transform: translate(-58%, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1226,5 +1443,6 @@ address small {
 
   .js .draw-stroke {
     stroke-dashoffset: 0;
+    animation: none;
   }
 }
