@@ -439,11 +439,17 @@ html:not(.theme-bee) .theme-label-dark {
 }
 
 @keyframes stair-draw {
-  from {
+  0% {
     stroke-dashoffset: 1400;
   }
-  to {
+  46% {
     stroke-dashoffset: 0;
+  }
+  78% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 1400;
   }
 }
 
@@ -1309,6 +1315,10 @@ address small {
     width: min(210px, 62vw);
     height: min(248px, 73vw);
     margin-inline: auto;
+  }
+
+  .js:not(.reduce) .hero-stair .draw-stroke {
+    animation: stair-draw 3.8s ease-in-out infinite;
   }
 
   .js .card,

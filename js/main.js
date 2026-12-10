@@ -635,7 +635,7 @@ function stopPhoneStair() {
   phoneStairTimer = 0;
 }
 
-function blankPhoneStair(strokes) {
+function armPhoneStair(strokes) {
   strokes.forEach((el) => {
     el.style.animation = "none";
     el.style.strokeDasharray = "1400";
@@ -643,28 +643,33 @@ function blankPhoneStair(strokes) {
   });
 }
 
+function setPhoneStairOffset(strokes, offset) {
+  strokes.forEach((el) => {
+    el.style.strokeDashoffset = String(offset);
+  });
+}
+
 function heroStairVisible(stair) {
   const box = stair.getBoundingClientRect();
-  if (box.height < 1) return false;
-  const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
-  return shown > box.height * 0.4;
+  if (box.height < 1 || box.width < 1) return false;
+  return box.bottom > 24 && box.top < window.innerHeight - 8;
 }
 
 function playPhoneStair(stair, strokes) {
   stopPhoneStair();
   if (motionMode !== "phone" || reduce || !heroStairVisible(stair)) return;
   const run = ++phoneStairRun;
-  blankPhoneStair(strokes);
+  armPhoneStair(strokes);
   const start = performance.now();
   const duration = 1700;
   const frame = (now) => {
-    if (run !== phoneStairRun || motionMode !== "phone") return;
+    if (run !== phoneStairRun || motionMode !== "phone") {
+      phoneStairFrame = 0;
+      return;
+    }
     const t = Math.min(1, (now - start) / duration);
     const eased = 1 - (1 - t) ** 3;
-    const offset = (1400 * (1 - eased)).toFixed(2);
-    strokes.forEach((el) => {
-      el.style.strokeDashoffset = offset;
-    });
+    setPhoneStairOffset(strokes, (1400 * (1 - eased)).toFixed(2));
     if (t < 1) {
       phoneStairFrame = requestAnimationFrame(frame);
       return;
@@ -674,34 +679,53 @@ function playPhoneStair(stair, strokes) {
       phoneStairTimer = 0;
       if (run !== phoneStairRun) return;
       playPhoneStair(stair, strokes);
-    }, 1600);
+    }, 1400);
   };
   phoneStairFrame = requestAnimationFrame(frame);
 }
 
+function syncPhoneStair(stair, strokes) {
+  if (motionMode !== "phone" || reduce) return;
+  const box = stair.getBoundingClientRect();
+  if (box.height < 1) return;
+  if (!heroStairVisible(stair)) {
+    if (phoneStairFrame || phoneStairTimer) {
+      stopPhoneStair();
+      armPhoneStair(strokes);
+    }
+    return;
+  }
+  if (!phoneStairFrame && !phoneStairTimer) playPhoneStair(stair, strokes);
+}
+
 function drawPhoneStair() {
   const stair = document.querySelector(".hero-stair");
+  const art = stair ? stair.closest(".hero-art") || stair : null;
   const strokes = stair ? [...stair.querySelectorAll(".draw-stroke")] : [];
-  if (!strokes.length) return;
+  if (!art || !strokes.length) return;
   if (reduce) {
     revealStrokes();
     return;
   }
-  blankPhoneStair(strokes);
-  const replay = () => {
-    if (heroStairVisible(stair)) {
-      if (!phoneStairFrame && !phoneStairTimer) playPhoneStair(stair, strokes);
-      return;
-    }
-    stopPhoneStair();
-    blankPhoneStair(strokes);
-  };
-  if (!phoneStairWatching && "IntersectionObserver" in window) {
+  const sync = () => syncPhoneStair(stair, strokes);
+  if (!phoneStairWatching) {
     phoneStairWatching = true;
-    const observer = new IntersectionObserver(replay, { threshold: [0, 0.4, 0.75] });
-    observer.observe(stair);
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    window.addEventListener("pageshow", sync);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", sync);
+      window.visualViewport.addEventListener("scroll", sync);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(sync, { threshold: [0, 0.2, 0.6] });
+      observer.observe(art);
+    }
+    [80, 240, 700, 1400, 2600].forEach((ms) => window.setTimeout(sync, ms));
   }
-  replay();
+  sync();
 }
 
 function animateStrokes() {
