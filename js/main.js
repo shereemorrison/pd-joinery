@@ -404,18 +404,12 @@ function compute(job, qty, timber, scope) {
 }
 
 function fillJobs() {
-  const groups = new Map();
+  els.job.replaceChildren();
   for (const job of JOBS) {
-    if (!groups.has(job.group)) {
-      const group = document.createElement("optgroup");
-      group.label = job.group;
-      els.job.appendChild(group);
-      groups.set(job.group, group);
-    }
     const option = document.createElement("option");
     option.value = job.id;
-    option.textContent = job.name;
-    groups.get(job.group).appendChild(option);
+    option.textContent = job.group + " — " + job.name;
+    els.job.appendChild(option);
   }
 }
 

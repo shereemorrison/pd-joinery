@@ -835,6 +835,12 @@ select {
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
   padding-right: 2.4rem;
+  color-scheme: light;
+}
+
+select option {
+  color: #241c16;
+  background-color: #fbf7f1;
 }
 
 .blurb,
