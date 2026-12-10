@@ -34,12 +34,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav) + 0.4rem);
+  scroll-padding-top: calc(var(--nav) + env(safe-area-inset-top) + 0.4rem);
+  max-width: 100%;
 }
 
 body {
   position: relative;
   margin: 0;
+  max-width: 100%;
   background: var(--plaster);
   color: var(--ink);
   font-family: var(--sans);
@@ -131,8 +133,9 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-height: var(--nav);
-  padding: 0.7rem 6vw;
+  min-height: calc(var(--nav) + env(safe-area-inset-top));
+  padding: calc(0.7rem + env(safe-area-inset-top)) max(6vw, env(safe-area-inset-right)) 0.7rem
+    max(6vw, env(safe-area-inset-left));
   color: var(--cream);
   mix-blend-mode: normal;
 }
@@ -282,8 +285,10 @@ html:not(.theme-bee) .theme-label-dark {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  padding: calc(var(--nav) + 0.5rem) 0 0;
+  padding: calc(var(--nav) + env(safe-area-inset-top) + 0.5rem) 0 0;
   overflow: hidden;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hero-grid {
@@ -437,6 +442,9 @@ html:not(.theme-bee) .theme-label-dark {
 }
 
 @keyframes stair-draw {
+  from {
+    stroke-dashoffset: 1400;
+  }
   to {
     stroke-dashoffset: 0;
   }
@@ -447,6 +455,9 @@ html:not(.theme-bee) .theme-label-dark {
 }
 
 .marquee {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-top: 1px solid rgba(246, 240, 228, 0.14);
   overflow: hidden;
   padding: 0.95rem 0;
@@ -1176,11 +1187,19 @@ address small {
 @media (max-width: 860px) {
   html {
     scroll-behavior: auto;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   .nav {
     z-index: 40;
-    padding-inline: 1rem;
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 
   .nav-end {
@@ -1224,7 +1243,7 @@ address small {
   .nav-links {
     display: none;
     position: fixed;
-    top: var(--nav);
+    top: calc(var(--nav) + env(safe-area-inset-top));
     left: 0;
     right: 0;
     z-index: 40;
@@ -1250,7 +1269,12 @@ address small {
 
   .hero {
     min-height: 0;
-    overflow: visible;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .site-footer {
+    padding-bottom: calc(2.4rem + env(safe-area-inset-bottom));
   }
 
   .hero-grid {

@@ -628,6 +628,32 @@ function strokeLength(el) {
   }
 }
 
+function drawPhoneStair() {
+  const strokes = [...document.querySelectorAll(".hero-stair .draw-stroke")];
+  if (!strokes.length) return;
+  if (reduce) {
+    revealStrokes();
+    return;
+  }
+  strokes.forEach((el) => {
+    el.style.animation = "none";
+    el.style.strokeDasharray = "1400";
+    el.style.strokeDashoffset = "1400";
+  });
+  const start = performance.now();
+  const duration = 1700;
+  const frame = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - (1 - t) ** 3;
+    const offset = (1400 * (1 - eased)).toFixed(2);
+    strokes.forEach((el) => {
+      el.style.strokeDashoffset = offset;
+    });
+    if (t < 1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
 function animateStrokes() {
   const strokes = [...document.querySelectorAll(".draw-stroke")];
   if (isPhone()) return true;
@@ -698,7 +724,23 @@ function rescueHidden() {
   });
 }
 
+function setupPhoneMotion() {
+  drawPhoneStair();
+  const progress = document.querySelector("#progress");
+  if (!progress) return;
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
 function setupMotion() {
+  if (isPhone()) {
+    setupPhoneMotion();
+    return;
+  }
   if (reduce || !window.gsap || !window.ScrollTrigger) {
     showStatic();
     return;
