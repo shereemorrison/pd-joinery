@@ -817,7 +817,6 @@ function setupTheme() {
   const meta = document.querySelector('meta[name="theme-color"]');
   const apply = (on) => {
     root.classList.toggle("theme-bee", on);
-    button.setAttribute("aria-pressed", on ? "true" : "false");
     if (meta) meta.setAttribute("content", on ? "#1a141a" : "#1b1612");
     try {
       localStorage.setItem("pd-theme", on ? "bee" : "oak");
