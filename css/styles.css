@@ -246,10 +246,6 @@ html:not(.theme-bee) .theme-label-dark {
   display: inline;
 }
 
-.hive-sides {
-  display: none;
-}
-
 .nav-links a {
   text-decoration: none;
   font-size: 0.95rem;
@@ -1427,18 +1423,18 @@ html.theme-bee .hero {
     var(--hero);
 }
 
-html.theme-bee .wrap,
-html.theme-bee .marquee {
+.wrap,
+.marquee {
   position: relative;
   z-index: 2;
 }
 
-html.theme-bee .hive-sides {
+.hive-sides {
   display: block;
   pointer-events: none;
 }
 
-html.theme-bee .hive-mark {
+.hive-mark {
   position: absolute;
   z-index: 1;
   width: clamp(120px, 14vw, 220px);
@@ -1455,7 +1451,7 @@ html.theme-bee .hive-mark {
   mask-composite: intersect;
 }
 
-html.theme-bee .hive-mark img {
+.hive-mark img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1465,7 +1461,7 @@ html.theme-bee .hive-mark img {
   pointer-events: none;
 }
 
-html.theme-bee .hive-mark::after {
+.hive-mark::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1478,18 +1474,18 @@ html.theme-bee .hive-mark::after {
   );
 }
 
-html.theme-bee .hive-mark-top {
+.hive-mark-top {
   top: calc(var(--nav) + env(safe-area-inset-top));
   left: 0;
 }
 
-html.theme-bee .hive-mark-low {
+.hive-mark-low {
   top: 72%;
   right: 0;
   left: auto;
 }
 
-html.theme-bee .hive-mark-right {
+.hive-mark-right {
   -webkit-mask-image:
     linear-gradient(to bottom, #000 0 62%, transparent 100%),
     linear-gradient(to left, #000 0 28%, transparent 86%);
@@ -1498,16 +1494,25 @@ html.theme-bee .hive-mark-right {
     linear-gradient(to left, #000 0 28%, transparent 86%);
 }
 
-html.theme-bee .hive-mark-right img {
+.hive-mark-right img {
   transform: scaleX(-1);
 }
 
-html.theme-bee .hive-mark-right::after {
+.hive-mark-right::after {
   background: linear-gradient(
     to left,
     rgba(26, 20, 26, 0.42) 0%,
     rgba(26, 20, 26, 0.78) 22%,
     rgba(26, 20, 26, 0.92) 58%
+  );
+}
+
+html:not(.theme-bee) .hive-mark-low::after {
+  background: linear-gradient(
+    to left,
+    rgba(243, 238, 228, 0.08) 0%,
+    rgba(243, 238, 228, 0.72) 34%,
+    rgba(243, 238, 228, 0.96) 68%
   );
 }
 
@@ -1598,7 +1603,7 @@ html.theme-bee .plan [fill="#3a2c24"] {
 }
 
 @media (max-width: 860px) {
-  html.theme-bee .hive-mark {
+  .hive-mark {
     width: min(150px, 40vw);
     height: min(260px, 34vh);
     -webkit-mask-image:
@@ -1609,7 +1614,7 @@ html.theme-bee .plan [fill="#3a2c24"] {
       linear-gradient(to right, #000 0 34%, transparent 100%);
   }
 
-  html.theme-bee .hive-mark-right {
+  .hive-mark-right {
     -webkit-mask-image:
       linear-gradient(to bottom, #000 0 70%, transparent 100%),
       linear-gradient(to left, #000 0 34%, transparent 100%);
