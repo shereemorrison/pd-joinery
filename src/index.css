@@ -1310,10 +1310,6 @@ address small {
     margin-inline: auto;
   }
 
-  .js .hero-stair .draw-stroke {
-    animation: stair-draw 1.7s ease forwards;
-  }
-
   .js .card,
   .js .reveal,
   .js.has-gsap .card,
