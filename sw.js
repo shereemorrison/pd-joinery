@@ -1,4 +1,4 @@
-const CACHE = "pd-joinery-v1";
+const CACHE = "pd-joinery-v2";
 const ASSETS = [
   "./",
   "./index.html",

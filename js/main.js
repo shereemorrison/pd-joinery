@@ -853,6 +853,22 @@ function setupMotion() {
   }
 }
 
+function onTap(el, handler) {
+  let fromPointer = false;
+  el.addEventListener("pointerup", (event) => {
+    if (event.pointerType === "mouse") return;
+    fromPointer = true;
+    handler(event);
+  });
+  el.addEventListener("click", (event) => {
+    if (fromPointer) {
+      fromPointer = false;
+      return;
+    }
+    handler(event);
+  });
+}
+
 function setupTheme() {
   const root = document.documentElement;
   const button = document.querySelector(".theme-toggle");
@@ -865,7 +881,7 @@ function setupTheme() {
     } catch (error) {}
   };
   apply(root.classList.contains("theme-bee"));
-  button.addEventListener("click", () => {
+  onTap(button, () => {
     apply(!root.classList.contains("theme-bee"));
   });
 }
@@ -873,11 +889,14 @@ function setupTheme() {
 function setupNav() {
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".nav-toggle");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("is-open");
+  const setOpen = (open) => {
+    nav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.textContent = open ? "Close" : "Menu";
+  };
+  onTap(toggle, () => {
+    setOpen(!nav.classList.contains("is-open"));
   });
   nav.querySelectorAll(".nav-links a").forEach((link) => {
     link.addEventListener("click", () => {

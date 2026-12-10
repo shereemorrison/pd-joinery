@@ -6,11 +6,10 @@ export function About() {
       <div className="wrap about-grid">
         <Reveal>
           <p className="section-kicker">About</p>
-          <h2 id="about-title">Made for the house in front of him.</h2>
+          <h2 id="about-title">Bespoke to the home.</h2>
           <p className="intro">
-            Paul Davies makes and fits joinery. Stairs, windows, fire surrounds, floors, doors and
-            skirting are set out for the job in front of him, made in the workshop, and fitted so
-            they sit properly in the house.
+            Paul Davies is an expert joiner with 20 years of experience. From stairs to windows to
+            surrounds, he ensures the piece is bespoke to the home.
           </p>
           <p className="intro">
             Call or email with the rough size of the job. The guide above is a starting figure. If

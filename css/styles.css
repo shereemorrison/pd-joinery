@@ -128,7 +128,7 @@ a:hover {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 20;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -201,6 +201,7 @@ a:hover {
   height: 0.95rem;
   fill: currentColor;
   stroke: none;
+  pointer-events: none;
 }
 
 .theme-toggle .theme-icon-sun,
@@ -1187,18 +1188,15 @@ address small {
 @media (max-width: 860px) {
   html {
     scroll-behavior: auto;
-    overflow-x: clip;
-    overscroll-behavior-x: none;
-    touch-action: pan-y;
   }
 
-  body {
+  main {
     overflow-x: clip;
-    overscroll-behavior-x: none;
+    max-width: 100%;
   }
 
   .nav {
-    z-index: 40;
+    z-index: 100;
     padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   }
 
@@ -1209,9 +1207,14 @@ address small {
     gap: 0.45rem;
   }
 
+  .theme-toggle,
+  .nav-toggle {
+    touch-action: manipulation;
+  }
+
   .theme-toggle {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     justify-content: center;
     min-width: 2.75rem;
     min-height: 2.75rem;
@@ -1242,11 +1245,13 @@ address small {
 
   .nav-links {
     display: none;
+    pointer-events: none;
     position: fixed;
     top: calc(var(--nav) + env(safe-area-inset-top));
     left: 0;
     right: 0;
-    z-index: 40;
+    z-index: 100;
+    pointer-events: auto;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.9rem;
@@ -1438,12 +1443,14 @@ html.theme-bee .hive-mark img {
   max-width: none;
   object-fit: cover;
   object-position: left center;
+  pointer-events: none;
 }
 
 html.theme-bee .hive-mark::after {
   content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: linear-gradient(
     to right,
     rgba(26, 20, 26, 0.42) 0%,
@@ -1452,27 +1459,26 @@ html.theme-bee .hive-mark::after {
   );
 }
 
-html.theme-bee .hive-mark-top {
-  top: var(--nav);
-  left: 0;
-}
+html.theme-bee .hive-mark:nth-child(1) { top: calc(var(--nav) + env(safe-area-inset-top)); left: 0; }
+html.theme-bee .hive-mark:nth-child(2) { top: 22%; right: 0; }
+html.theme-bee .hive-mark:nth-child(3) { top: 42%; left: 0; }
+html.theme-bee .hive-mark:nth-child(4) { top: 62%; right: 0; }
+html.theme-bee .hive-mark:nth-child(5) { top: 82%; left: 0; }
 
-html.theme-bee .hive-mark-low {
-  right: 0;
-  bottom: 0;
+html.theme-bee .hive-mark-right {
   -webkit-mask-image:
-    linear-gradient(to top, #000 0 62%, transparent 100%),
+    linear-gradient(to bottom, #000 0 62%, transparent 100%),
     linear-gradient(to left, #000 0 28%, transparent 86%);
   mask-image:
-    linear-gradient(to top, #000 0 62%, transparent 100%),
+    linear-gradient(to bottom, #000 0 62%, transparent 100%),
     linear-gradient(to left, #000 0 28%, transparent 86%);
 }
 
-html.theme-bee .hive-mark-low img {
+html.theme-bee .hive-mark-right img {
   transform: scaleX(-1);
 }
 
-html.theme-bee .hive-mark-low::after {
+html.theme-bee .hive-mark-right::after {
   background: linear-gradient(
     to left,
     rgba(26, 20, 26, 0.42) 0%,
@@ -1579,19 +1585,13 @@ html.theme-bee .plan [fill="#3a2c24"] {
       linear-gradient(to right, #000 0 34%, transparent 100%);
   }
 
-  html.theme-bee .hive-mark-low {
-    width: 116px;
-    height: 200px;
+  html.theme-bee .hive-mark-right {
     -webkit-mask-image:
-      linear-gradient(to top, #000 0 70%, transparent 100%),
+      linear-gradient(to bottom, #000 0 70%, transparent 100%),
       linear-gradient(to left, #000 0 34%, transparent 100%);
     mask-image:
-      linear-gradient(to top, #000 0 70%, transparent 100%),
+      linear-gradient(to bottom, #000 0 70%, transparent 100%),
       linear-gradient(to left, #000 0 34%, transparent 100%);
-  }
-
-  html.theme-bee .site-footer .footer-row {
-    padding-right: 6.5rem;
   }
 
   .nav-links a {

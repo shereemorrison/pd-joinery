@@ -107,14 +107,13 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <div className="hero-copy" ref={copy}>
-          <p className="kicker rise">Joiner · 20 years' experience</p>
+          <p className="kicker rise">Joiner</p>
           <h1 id="hero-title">
             <span className="rise">Made to</span>
             <span className="em rise">measure.</span>
           </h1>
           <p className="lede rise">
-            Paul Davies makes and fits stairs, windows, fire surrounds, floors, doors and skirting,
-            set out for the house rather than taken off the shelf.
+            Each piece is set out for the opening, made in the workshop, and fitted on site.
           </p>
           <div className="hero-actions rise">
             <a className="btn btn-oak" href="#estimate">
